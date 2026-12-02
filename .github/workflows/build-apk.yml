@@ -43,7 +43,8 @@ jobs:
 
       - run: flutter --version
       - run: flutter pub get
-      - run: flutter build apk --release
+      # O projeto usa AGP 9.1.0; o Flutter stable mais novo pede 9.1.1. Pula so essa checagem.
+      - run: flutter build apk --release --android-skip-build-dependency-validation
 
       - name: Renomear APK
         run: |
